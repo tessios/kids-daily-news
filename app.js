@@ -319,8 +319,8 @@
       '<rect x="' + gx + '" y="' + gy + '" width="' + u + '" height="' + u + '" fill="#FF7A66" opacity=".35"/>' +
       '<path d="' + d + '" fill="none" stroke="#1F2430" stroke-width="3" stroke-linecap="round"/>' +
       '<polyline class="maze-sol" points="' + pts + '" fill="none" stroke="#FF7A66" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>' +
-      '<text x="' + (sx + u / 2) + '" y="' + (sy + u / 2 + 5) + '" text-anchor="middle" font-size="14">🐭</text>' +
-      '<text x="' + (gx + u / 2) + '" y="' + (gy + u / 2 + 5) + '" text-anchor="middle" font-size="14">🏠</text>' +
+      '<text x="' + (sx + u / 2) + '" y="' + (sy + u / 2 + 2.8) + '" text-anchor="middle" font-family="Jua, sans-serif" font-size="7.6" fill="#1F2430">출발</text>' +
+      '<text x="' + (gx + u / 2) + '" y="' + (gy + u / 2 + 2.8) + '" text-anchor="middle" font-family="Jua, sans-serif" font-size="7.6" fill="#1F2430">도착</text>' +
       '</svg>';
   }
 
@@ -353,7 +353,7 @@
   }
 
   function answerKeyText(ws) {
-    var sol = ws.sudoku.solution.map(function (row) { return row.join(' '); }).join(' / ');
+    var sol = ws.sudoku.solution.map(function (row) { return row.join('\u00a0'); }).join(' / ');
     var ox = ws.ox.map(function (o) { return o.answer ? 'O' : 'X'; }).join(' ');
     var labels = {};
     ws.matching_order.forEach(function (idx, pos) { labels[idx] = pos + 1; });

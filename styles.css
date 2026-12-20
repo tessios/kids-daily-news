@@ -145,7 +145,7 @@ button,select{font-family:inherit}
 .ws-brand{font-family:"Jua",sans-serif;font-size:1.08rem;letter-spacing:-.01em}
 .ws-brand small{font-family:"Pretendard Variable",sans-serif;font-weight:700;color:var(--muted);font-size:.78rem;margin-left:6px}
 .ws-name{font-size:.84rem;font-weight:700;color:var(--ink-soft);white-space:nowrap}
-.ws-name .blank{display:inline-block;width:28mm;border-bottom:1.4px solid var(--ink);height:1em;vertical-align:-2px}
+.ws-name .blank{display:inline-block;width:34mm;border-bottom:1.4px solid var(--ink);height:1em;vertical-align:-2px}
 
 .ws-sec{margin-bottom:14px;break-inside:avoid}
 .ws-sec h3{font-family:"Jua",sans-serif;font-weight:400;font-size:1.02rem;margin:0 0 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -293,11 +293,12 @@ button,select{font-family:inherit}
   .ws-brand{white-space:nowrap}
   .ws-name{white-space:nowrap}
   .card-body p{font-size:1.02rem}
+  .card-summary{line-height:1.95;padding:0 3px}
 }
 
 /* ---------- print ---------- */
 @media print{
-  @page{size:A4;margin:11mm 12mm}
+  @page{size:A4;margin:10mm 12mm 14mm 12mm}
   html,body{background:#fff !important;font-size:10.5pt;color:#111}
   body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .no-print,.top-strip,.masthead,.editor-note,.archive-bar,.site-footer,.ws-intro,.toast,.ws-tool{display:none !important}
@@ -309,7 +310,8 @@ button,select{font-family:inherit}
     break-after:page;page-break-after:always;break-inside:auto;
   }
   .sheet:last-child{break-after:auto;page-break-after:auto}
-  .ws-sec{break-inside:avoid;page-break-inside:avoid;margin-bottom:2.2mm}
+  .ws-sec{break-inside:avoid;page-break-inside:avoid;margin-bottom:1.9mm}
+  .sheet-1 .ws-sec{margin-bottom:4.5mm}
   .ws-answer.screen-answer{display:none !important}
   .ox-why{display:none !important}
   .maze-sol{display:none !important}
@@ -323,27 +325,30 @@ button,select{font-family:inherit}
   .sudoku{width:56mm;height:56mm}
   .sudoku td{width:14mm;height:14mm}
   .sudoku input{color:#111}
-  .maze-wrap{width:64mm;margin:0 auto}
-  .maze-wrap svg{width:64mm;height:auto}
-  .draw-box{height:43mm;background:#fff !important}
+  .maze-wrap{width:72mm;margin:0}
+  .maze-wrap svg{width:72mm;height:auto}
+  .draw-box{height:48mm;background:#fff !important}
   .draw-box::after{content:none !important}
   .write-hint{margin:0 0 1mm 0;font-size:9.4pt;color:#333}
-  .write-lines .line{height:11mm;border-bottom-color:#8C8576}
-  .tbox{width:18.5mm;height:18.5mm;border-color:#6F695C}
-  .tbox::before,.tbox::after{border-color:#B8B1A0 !important}
-  .tbox .guide{font-size:36px;color:#D2CBB9}
-  .trace-sep{width:5mm}
-  .trace-row{margin-bottom:2mm}
+  .write-lines .line{height:11.5mm;border-bottom-color:#8C8576}
+  .tbox{width:19mm;height:19mm;border-color:#5F5A4F}
+  .tbox::before,.tbox::after{border-color:#9A9383 !important}
+  .tbox .guide{font-size:37px;color:#CFC8B6}
+  .trace-sep{width:6mm}
+  .trace-row{margin-bottom:2.2mm}
   .ws-sheet-head{margin-bottom:2.4mm;padding-bottom:1.3mm}
+  .ws-name .blank{width:42mm}
   .ws-sec h3{margin-bottom:1.6mm}
-  .match-grid{grid-template-columns:33% 1fr;gap:4mm 13mm}
-  .match-left .match-item{border-color:#CFC6B0 !important;background:#FBF8F0 !important}
-  .match-right .match-item{border-bottom-color:#B9B1A0 !important}
+  .match-grid{grid-template-columns:27% 1fr;gap:4mm 16mm}
+  .sheet-1 .match-col{gap:2.2mm}
+  .match-left .match-item{border-color:#B9B1A0 !important;background:#FBF8F0 !important}
+  .match-right .match-item{border-bottom-color:#9A9383 !important}
   .match-item{min-height:8.8mm;padding:1mm 2mm;font-size:9.8pt}
-  .ox-item{padding:0.95mm 0;font-size:9.8pt}
+  .sheet-1 .match-item{min-height:10mm}
+  .ox-item{padding:0.85mm 0;font-size:9.8pt}
   .ox-mark{width:7.6mm;height:7.6mm;border-width:1.3px;font-size:10pt}
   .ox-mark.picked{background:#fff}
-  .answer-key{display:block;transform:rotate(180deg);font-size:7pt;line-height:1.5;color:#6F6A5E;font-weight:700;border-top:1px dashed #B9B1A0;padding-top:1.5mm;margin-top:2.4mm}
+  .answer-key{display:block;transform:rotate(180deg);font-size:7pt;line-height:1.5;color:#6F6A5E;font-weight:700;border-top:1px dashed #9A9383;padding-top:1.5mm;margin-top:3.5mm;word-break:keep-all}
   .card-sources{display:none}
   /* worksheet mode: only sheets */
   body.print-worksheet #newsGrid,body.print-worksheet .editor-note{display:none !important}
