@@ -326,8 +326,8 @@
 
   function renderMaze(ws) {
     var m = ws.maze;
-    return '<div class="maze-wrap">' + mazeSvg(m) + '</div>' +
-      '<div class="maze-caption">출발칸에서 도착칸까지 길을 찾아가 보세요.</div>';
+    return '<div class="maze-box"><div class="maze-wrap">' + mazeSvg(m) + '</div>' +
+      '<div class="maze-caption">출발칸에서 도착칸까지 길을 찾아가 보세요.</div></div>';
   }
 
   function renderOx(ws) {
