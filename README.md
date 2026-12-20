@@ -14,19 +14,11 @@ index.html · styles.css · app.js     화면 (모바일·PC 반응형, @media p
 data/daily.json                      오늘의 호
 data/archive/YYYY-MM-DD.json         지난 호
 data/archive/index.json              지난 호 목록
-tools/generate_daily.py              오늘의 호 생성기 (콘텐츠 검증 + 퍼즐 시드 생성)
-tools/content/YYYY-MM-DD.json        그날의 기사·워크시트 원고
 ```
 
-## 매일 갱신 방법
+## 갱신 방식
 
-1. 그날의 기사 원고를 `tools/content/YYYY-MM-DD.json` 형식으로 준비합니다.
-2. 아래 명령으로 `data/`를 갱신하고 커밋·푸시하면 GitHub Pages에 자동 반영됩니다.
-
-```bash
-python3 tools/generate_daily.py --date YYYY-MM-DD --repo . --push
-```
-
+매일 아침 새 호의 원고를 검증한 뒤 `data/daily.json`과 `data/archive/`를 갱신해 커밋·푸시합니다.
 스도쿠·미로·연결 순서는 날짜를 시드로 만들어져 날마다 새 퍼즐이 나옵니다.
 
 ## 출처와 저작권

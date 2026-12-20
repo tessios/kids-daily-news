@@ -249,7 +249,7 @@
       var chars = Array.from(w);
       var guides = chars.map(function (c) { return '<div class="tbox"><span class="guide">' + esc(c) + '</span></div>'; }).join('');
       var blanks = chars.map(function () { return '<div class="tbox blank"></div>'; }).join('');
-      return '<div class="trace-row"><span class="trace-num">' + (i + 1) + '</span><div class="trace-boxes">' + guides + blanks + '</div></div>';
+      return '<div class="trace-row"><span class="trace-num">' + (i + 1) + '</span><div class="trace-boxes">' + guides + '<span class="trace-sep" aria-hidden="true"></span>' + blanks + '</div></div>';
     }).join('');
   }
 
@@ -262,7 +262,6 @@
       return '<div class="match-item" data-pair="' + idx + '" style="--pc:' + PAIR_COLORS[idx % PAIR_COLORS.length] + '"><span class="badge">' + (pos + 1) + '</span><span>' + esc(m.mean) + '</span></div>';
     }).join('');
     return '<div class="match-wrap match-grid"><div class="match-col match-left">' + left + '</div><div class="match-col match-right">' + right + '</div></div>' +
-      '<div class="ws-answer print-only">정답: ' + esc(answerLabelMatching(ws)) + '</div>' +
       '<div class="ws-answer screen-answer">정답: ' + esc(answerLabelMatching(ws).replace(/–/g, ' → ')) + '</div>';
   }
 
@@ -280,7 +279,6 @@
     order.forEach(function (idx, pos) { labels[idx] = pos + 1; });
     var ans = ws.proverbs.map(function (p, i) { return p.saying + '–' + labels[i]; }).join(' · ');
     return '<div class="match-wrap match-grid"><div class="match-col match-left">' + left + '</div><div class="match-col match-right">' + right + '</div></div>' +
-      '<div class="ws-answer print-only">정답: ' + esc(ans) + '</div>' +
       '<div class="ws-answer screen-answer">정답: ' + esc(ans.replace(/–/g, ' → ')) + '</div>';
   }
 
@@ -295,7 +293,6 @@
     }).join('');
     var sol = s.solution.map(function (row) { return row.join(' '); }).join(' / ');
     return '<table class="sudoku" aria-label="4x4 스도쿠"><tbody>' + rows + '</tbody></table>' +
-      '<div class="ws-answer print-only">정답: ' + sol + '</div>' +
       '<div class="ws-answer screen-answer">정답을 보여 주고 있어요. 다시 누르면 숨겨요.</div>';
   }
 
@@ -344,17 +341,28 @@
         '</span></div>' +
         '<div class="ox-why">' + (o.answer ? 'O! ' : 'X! ') + esc(o.why || '') + '</div>';
     }).join('');
-    var key = ws.ox.map(function (o) { return o.answer ? 'O' : 'X'; }).join(' ');
-    return '<div class="ox-list">' + items + '</div>' +
-      '<div class="ws-answer print-only">정답: ' + key + '</div>';
+    return '<div class="ox-list">' + items + '</div>';
   }
 
-  function wsSection(key, num, title, note, bodyHtml, extraClass) {
+  function wsSection(key, num, title, note, bodyHtml, extraClass, noToggle) {
     var on = state.showAnswers[key] ? ' show-answers' : '';
     return '<section class="ws-sec' + on + (extraClass ? ' ' + extraClass : '') + '" data-sec="' + key + '">' +
       '<h3><span>' + num + '. ' + title + '</span>' + (note ? '<span class="ws-note">' + note + '</span>' : '') +
-      '<button type="button" class="ws-tool" data-toggle="' + key + '">정답 보기</button></h3>' +
+      (noToggle ? '' : '<button type="button" class="ws-tool" data-toggle="' + key + '">정답 보기</button>') + '</h3>' +
       bodyHtml + '</section>';
+  }
+
+  function answerKeyText(ws) {
+    var sol = ws.sudoku.solution.map(function (row) { return row.join(' '); }).join(' / ');
+    var ox = ws.ox.map(function (o) { return o.answer ? 'O' : 'X'; }).join(' ');
+    var labels = {};
+    ws.matching_order.forEach(function (idx, pos) { labels[idx] = pos + 1; });
+    var mk = ws.matching.map(function (m, i) { return m.term + '-' + labels[i]; }).join(', ');
+    var pOrder = ws.proverb_order && ws.proverb_order.length === ws.proverbs.length ? ws.proverb_order : ws.proverbs.map(function (_, i) { return i; });
+    var pLabels = {};
+    pOrder.forEach(function (idx, pos) { pLabels[idx] = pos + 1; });
+    var pk = ws.proverbs.map(function (p, i) { return p.saying + '-' + pLabels[i]; }).join(', ');
+    return '정답 모음 (뒤집어서 확인해요) · 낱말: ' + mk + ' · 속담: ' + pk + ' · 스도쿠: ' + sol + ' · OX: ' + ox;
   }
 
   function renderWorksheet() {
@@ -368,18 +376,19 @@
         '<div class="ws-name">이름 <span class="blank"></span> · ' + esc(dt) + '</div></div>';
     };
     var sheet1 = '<div class="sheet sheet-1">' + head('오늘의 워크시트 1쪽') +
-      wsSection('tracing', 1, '오늘의 낱말을 따라 써 보세요', '점선 글씨를 따라 쓰고, 빈 칸에 한 번 더 써 보세요.', renderTracing(ws)) +
+      wsSection('tracing', 1, '오늘의 낱말을 따라 써 보세요', '흐린 글씨를 따라 쓰고, 빈 칸에 한 번 더 써 보세요.', renderTracing(ws), '', true) +
       wsSection('matching', 2, '낱말과 뜻을 이어 보세요', '왼쪽 낱말과 알맞은 뜻을 선으로 이어 보세요.', renderMatching(ws)) +
       wsSection('proverbs', 3, '속담과 뜻을 이어 보세요', '속담이 무슨 뜻인지 찾아 선으로 이어 보세요.', renderProverbs(ws)) +
       '</div>';
 
     var sheet2 = '<div class="sheet sheet-2">' + head('오늘의 워크시트 2쪽') +
       '<div class="puzzle-row">' +
-        wsSection('sudoku', 4, '미니 스도쿠', '가로·세로·네 칸 상자에 1~4를 한 번씩!', renderSudoku(ws)) +
+        wsSection('sudoku', 4, '미니 스도쿠', '1~4를 한 번씩!', renderSudoku(ws)) +
         wsSection('maze', 5, '미로 찾기', '길을 따라가 보세요.', renderMaze(ws)) +
       '</div>' +
       wsSection('ox', 6, '오늘의 뉴스 OX 퀴즈', '맞으면 O, 틀리면 X에 동그라미를 해 보세요.', renderOx(ws)) +
-      wsSection('draw', 7, '오늘의 생각', '', renderThinking(d)) +
+      wsSection('draw', 7, '오늘의 생각', '', renderThinking(d), '', true) +
+      '<div class="answer-key">' + esc(answerKeyText(ws)) + '</div>' +
       '</div>';
 
     $('#worksheetBody').innerHTML = sheet1 + sheet2;
@@ -392,8 +401,8 @@
     var label = state.level === 'easy' ? '한 문장으로 써 보세요' : '이유를 함께 써 보세요';
     return '<p class="draw-prompt" id="drawPrompt">' + esc(prompt) + '</p>' +
       '<div class="draw-box"></div>' +
-      '<div class="write-lines"><div class="line"></div><div class="line"></div></div>' +
-      '<div class="ws-note" style="margin:2px 0 0 2px">' + label + '</div>';
+      '<div class="write-hint">✏️ ' + label + '</div>' +
+      '<div class="write-lines"><div class="line"></div><div class="line"></div></div>';
   }
 
   function bindWorksheet() {
