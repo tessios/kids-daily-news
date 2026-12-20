@@ -165,12 +165,12 @@
       '<svg viewBox="0 0 300 220" role="img" aria-label="동지팥죽 한 그릇">' +
       '<ellipse cx="150" cy="204" rx="112" ry="10" fill="#EFE8FA"/>' +
       /* moon + stars */
-      '<path d="M236 22a30 30 0 1 0 26 46 24 24 0 1 1-26-46z" fill="#FFE08A" stroke="#1F2430" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M252 18a30 30 0 1 0 26 46 24 24 0 1 1-26-46z" fill="#FFE08A" stroke="#1F2430" stroke-width="3" stroke-linejoin="round"/>' +
       '<path d="M44 40l2.6 5.6 5.6.8-4 3.8 1 5.6-5.2-2.8-5.2 2.8 1-5.6-4-3.8 5.6-.8z" fill="#FFC94D" stroke="#1F2430" stroke-width="2.2" stroke-linejoin="round"/>' +
       '<circle cx="72" cy="86" r="2.8" fill="#1F2430"/><circle cx="250" cy="96" r="2.8" fill="#1F2430"/>' +
       /* badge */
-      '<rect x="34" y="118" width="62" height="30" rx="15" fill="#F3EEFC" stroke="#1F2430" stroke-width="3"/>' +
-      '<text x="65" y="139" text-anchor="middle" font-family="Jua, sans-serif" font-size="17" fill="#6E48B0">동지</text>' +
+      '<rect x="28" y="86" width="62" height="28" rx="14" fill="#F3EEFC" stroke="#1F2430" stroke-width="3"/>' +
+      '<text x="59" y="106" text-anchor="middle" font-family="Jua, sans-serif" font-size="17" fill="#6E48B0">동지</text>' +
       /* steam */
       '<path d="M120 96c-6-8 6-12 0-20M150 88c-6-8 6-12 0-20M180 96c-6-8 6-12 0-20" stroke="#B9B2C9" stroke-width="4" stroke-linecap="round" fill="none"/>' +
       /* spoon */
@@ -262,7 +262,8 @@
       return '<div class="match-item" data-pair="' + idx + '" style="--pc:' + PAIR_COLORS[idx % PAIR_COLORS.length] + '"><span class="badge">' + (pos + 1) + '</span><span>' + esc(m.mean) + '</span></div>';
     }).join('');
     return '<div class="match-wrap match-grid"><div class="match-col match-left">' + left + '</div><div class="match-col match-right">' + right + '</div></div>' +
-      '<div class="ws-answer print-only">정답: ' + esc(answerLabelMatching(ws)) + '</div>';
+      '<div class="ws-answer print-only">정답: ' + esc(answerLabelMatching(ws)) + '</div>' +
+      '<div class="ws-answer screen-answer">정답: ' + esc(answerLabelMatching(ws).replace(/–/g, ' → ')) + '</div>';
   }
 
   function renderProverbs(ws) {
@@ -279,7 +280,8 @@
     order.forEach(function (idx, pos) { labels[idx] = pos + 1; });
     var ans = ws.proverbs.map(function (p, i) { return p.saying + '–' + labels[i]; }).join(' · ');
     return '<div class="match-wrap match-grid"><div class="match-col match-left">' + left + '</div><div class="match-col match-right">' + right + '</div></div>' +
-      '<div class="ws-answer print-only">정답: ' + esc(ans) + '</div>';
+      '<div class="ws-answer print-only">정답: ' + esc(ans) + '</div>' +
+      '<div class="ws-answer screen-answer">정답: ' + esc(ans.replace(/–/g, ' → ')) + '</div>';
   }
 
   function renderSudoku(ws) {

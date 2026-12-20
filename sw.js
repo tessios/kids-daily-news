@@ -1,9 +1,13 @@
-/* 꼬마별 어린이신문 service worker — shell cache + network-first data */
-var CACHE = 'koma-byeol-v1';
+/* 꼬마별 어린이신문 service worker — 같은 출처는 네트워크 우선(항상 새 신문), 오프라인은 캐시 */
+var CACHE = 'koma-byeol-v2';
 var SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icons/favicon.svg', 'icons/icon-192.png'];
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL).catch(function () {}); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return Promise.all(SHELL.map(function (u) {
+      return c.add(new Request(u, { cache: 'reload' })).catch(function () {});
+    }));
+  }).then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener('activate', function (e) {
@@ -18,24 +22,17 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname.indexOf('/data/') !== -1) {
-    // 데이터는 항상 새 것을 먼저 보고, 오프라인이면 캐시를 쓴다.
-    e.respondWith(fetch(req).then(function (res) {
-      var copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(req, copy); });
-      return res;
-    }).catch(function () { return caches.match(req); }));
-    return;
-  }
-
-  e.respondWith(caches.match(req).then(function (cached) {
-    if (cached) return cached;
-    return fetch(req).then(function (res) {
-      if (res && res.ok) {
+  e.respondWith(
+    fetch(req).then(function (res) {
+      if (res && res.ok && res.type === 'basic') {
         var copy = res.clone();
         caches.open(CACHE).then(function (c) { c.put(req, copy); });
       }
       return res;
-    });
-  }));
+    }).catch(function () {
+      return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+        return hit || caches.match('./index.html');
+      });
+    })
+  );
 });
