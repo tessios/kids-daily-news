@@ -323,12 +323,12 @@ button,select{font-family:inherit}
   .sudoku{width:56mm;height:56mm}
   .sudoku td{width:14mm;height:14mm}
   .sudoku input{color:#111}
-  .maze-wrap{width:68mm;margin:0 auto}
-  .maze-wrap svg{width:68mm;height:auto}
-  .draw-box{height:46mm;background:#fff !important}
+  .maze-wrap{width:64mm;margin:0 auto}
+  .maze-wrap svg{width:64mm;height:auto}
+  .draw-box{height:43mm;background:#fff !important}
   .draw-box::after{content:none !important}
   .write-hint{margin:0 0 1mm 0;font-size:9.4pt;color:#333}
-  .write-lines .line{height:11.5mm;border-bottom-color:#8C8576}
+  .write-lines .line{height:11mm;border-bottom-color:#8C8576}
   .tbox{width:18.5mm;height:18.5mm;border-color:#6F695C}
   .tbox::before,.tbox::after{border-color:#B8B1A0 !important}
   .tbox .guide{font-size:36px;color:#D2CBB9}
