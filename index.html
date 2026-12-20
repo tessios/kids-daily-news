@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>꼬마별 어린이신문 — 매일 아침 5가지 이야기</title>
+  <meta name="description" content="매일 아침 7시, 과학·자연·사회·세계·문화 다섯 분야의 쉬운 어린이 뉴스와 인쇄용 워크시트를 만나 보세요.">
+  <meta name="theme-color" content="#FFC94D">
+  <meta property="og:title" content="꼬마별 어린이신문">
+  <meta property="og:description" content="매일 아침 7시, 세상과 친해지는 다섯 가지 이야기와 인쇄용 워크시트">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="꼬마별 신문">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="top-strip no-print">
+    <div class="wrap top-inner">
+      <span class="today-label" id="todayLabel">오늘의 신문</span>
+      <div class="level-toggle" role="group" aria-label="읽기 수준 선택">
+        <button type="button" data-level="easy" class="active" aria-pressed="true">🧸 7세 · 예비초등</button>
+        <button type="button" data-level="elem" aria-pressed="false">🎒 초등 저학년</button>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="printWorksheetBtn" class="btn btn-coral">🖨️ 워크시트 인쇄하기</button>
+        <button type="button" id="printPaperBtn" class="btn btn-ghost">신문 인쇄</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead wrap">
+    <div class="mast-rule thin"></div>
+    <div class="mast-title-row">
+      <span class="star-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M20 3.5l4.8 10 11 1.5-8 7.7 2 10.9L20 28.4 10.2 33.6l2-10.9-8-7.7 11-1.5z" fill="#FFC94D" stroke="#1F2430" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      </span>
+      <h1>꼬마별 어린이신문</h1>
+      <span class="star-mark small" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M20 3.5l4.8 10 11 1.5-8 7.7 2 10.9L20 28.4 10.2 33.6l2-10.9-8-7.7 11-1.5z" fill="#FFC94D" stroke="#1F2430" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      </span>
+    </div>
+    <p class="mast-tagline">매일 아침 7시, 세상과 친해지는 다섯 가지 이야기</p>
+    <div class="mast-meta">
+      <span id="issueLine">날짜를 불러오는 중…</span>
+      <span class="meta-dot">·</span>
+      <span id="themeLine"></span>
+    </div>
+    <div class="mast-rule thick"></div>
+  </header>
+
+  <main class="wrap">
+    <p class="editor-note" id="editorNote" hidden></p>
+
+    <section id="newsGrid" class="news-grid" aria-label="오늘의 뉴스 다섯 분야">
+      <p class="loading">신문을 펼치는 중…</p>
+    </section>
+
+    <div class="archive-bar no-print" id="archiveBar" hidden>
+      <label for="archiveSelect">📚 지난 신문 보기</label>
+      <select id="archiveSelect"></select>
+    </div>
+
+    <section class="worksheet" id="worksheet" aria-label="오늘의 워크시트">
+      <div class="ws-intro no-print">
+        <h2>🖨️ 오늘의 워크시트</h2>
+        <p>위의 <b>워크시트 인쇄하기</b> 버튼을 누르면 A4 용지 2장에 딱 맞게 인쇄돼요. 아래에서 미리 보고 정답도 확인할 수 있어요.</p>
+      </div>
+      <div id="worksheetBody"></div>
+    </section>
+
+    <footer class="site-footer">
+      <p><b>꼬마별 어린이신문</b> · 매일 아침 7시에 새 호가 나와요.</p>
+      <p class="footer-small">뉴스는 공개된 보도자료와 기사를 바탕으로 어린이 눈높이에 맞게 다시 쓴 것이에요. 궁금한 점은 부모님과 함께 찾아보세요.</p>
+    </footer>
+  </main>
+
+  <div class="toast no-print" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
