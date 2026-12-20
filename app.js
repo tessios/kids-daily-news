@@ -319,8 +319,8 @@
       '<rect x="' + gx + '" y="' + gy + '" width="' + u + '" height="' + u + '" fill="#FF7A66" opacity=".35"/>' +
       '<path d="' + d + '" fill="none" stroke="#1F2430" stroke-width="3" stroke-linecap="round"/>' +
       '<polyline class="maze-sol" points="' + pts + '" fill="none" stroke="#FF7A66" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>' +
-      '<text x="' + (sx + u / 2) + '" y="' + (sy + u / 2 + 2.8) + '" text-anchor="middle" font-family="Jua, sans-serif" font-size="7.6" fill="#1F2430">출발</text>' +
-      '<text x="' + (gx + u / 2) + '" y="' + (gy + u / 2 + 2.8) + '" text-anchor="middle" font-family="Jua, sans-serif" font-size="7.6" fill="#1F2430">도착</text>' +
+      '<text x="' + (sx + u / 2) + '" y="' + (sy + u / 2 + 3) + '" text-anchor="middle" font-family="Jua, sans-serif" font-size="8.2" fill="#1F2430">출발</text>' +
+      '<text x="' + (gx + u / 2) + '" y="' + (gy + u / 2 + 3) + '" text-anchor="middle" font-family="Jua, sans-serif" font-size="8.2" fill="#1F2430">도착</text>' +
       '</svg>';
   }
 
@@ -388,7 +388,7 @@
       '</div>' +
       wsSection('ox', 6, '오늘의 뉴스 OX 퀴즈', '맞으면 O, 틀리면 X에 동그라미를 해 보세요.', renderOx(ws)) +
       wsSection('draw', 7, '오늘의 생각', '', renderThinking(d), '', true) +
-      '<div class="answer-key">' + esc(answerKeyText(ws)) + '</div>' +
+      '<div class="answer-key"><div class="answer-key-inner">' + esc(answerKeyText(ws)) + '</div></div>' +
       '</div>';
 
     $('#worksheetBody').innerHTML = sheet1 + sheet2;
@@ -398,7 +398,7 @@
   function renderThinking(d) {
     var ws = d.worksheet;
     var prompt = (ws.draw_prompt && (ws.draw_prompt[state.level] || ws.draw_prompt.easy)) || '';
-    var label = state.level === 'easy' ? '한 문장으로 써 보세요' : '이유를 함께 써 보세요';
+    var label = state.level === 'easy' ? '한 문장으로 써 보세요.' : '이유를 함께 써 보세요.';
     return '<p class="draw-prompt" id="drawPrompt">' + esc(prompt) + '</p>' +
       '<div class="draw-box"></div>' +
       '<div class="write-hint">' + label + '</div>' +
