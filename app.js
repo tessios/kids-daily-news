@@ -327,7 +327,7 @@
   function renderMaze(ws) {
     var m = ws.maze;
     return '<div class="maze-wrap">' + mazeSvg(m) + '</div>' +
-      '<div class="maze-caption">🐭 출발칸에서 🏠 도착칸까지 길을 찾아가 보세요.</div>';
+      '<div class="maze-caption">출발칸에서 도착칸까지 길을 찾아가 보세요.</div>';
   }
 
   function renderOx(ws) {
@@ -372,7 +372,7 @@
     var dt = fmtDate(d.date, d.weekday);
     var head = function (sub) {
       return '<div class="ws-sheet-head">' +
-        '<div class="ws-brand">꼬마별 어린이신문 <small>· ' + esc(sub) + '</small></div>' +
+        '<div class="ws-brand">꼬마별 어린이신문 <small>· 제' + d.issue + '호 · ' + esc(sub) + '</small></div>' +
         '<div class="ws-name">이름 <span class="blank"></span> · ' + esc(dt) + '</div></div>';
     };
     var sheet1 = '<div class="sheet sheet-1">' + head('오늘의 워크시트 1쪽') +
@@ -401,7 +401,7 @@
     var label = state.level === 'easy' ? '한 문장으로 써 보세요' : '이유를 함께 써 보세요';
     return '<p class="draw-prompt" id="drawPrompt">' + esc(prompt) + '</p>' +
       '<div class="draw-box"></div>' +
-      '<div class="write-hint">✏️ ' + label + '</div>' +
+      '<div class="write-hint">' + label + '</div>' +
       '<div class="write-lines"><div class="line"></div><div class="line"></div></div>';
   }
 
