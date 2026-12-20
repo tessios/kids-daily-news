@@ -325,9 +325,9 @@ button,select{font-family:inherit}
   .sudoku{width:56mm;height:56mm}
   .sudoku td{width:14mm;height:14mm}
   .sudoku input{color:#111}
-  .maze-wrap{width:72mm;margin:0}
-  .maze-wrap svg{width:72mm;height:auto}
-  .draw-box{height:48mm;background:#fff !important}
+  .maze-wrap{width:64mm;margin:0}
+  .maze-wrap svg{width:64mm;height:auto}
+  .draw-box{height:46mm;background:#fff !important}
   .draw-box::after{content:none !important}
   .write-hint{margin:0 0 1mm 0;font-size:9.4pt;color:#333}
   .write-lines .line{height:11.5mm;border-bottom-color:#8C8576}
